@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Build — Kalkulator Simulasi Biaya | AKA Garage Bekasi</title>
+<meta name="description" content="Simulasi biaya custom build motor di AKA Garage. Pilih status bahan, kapasitas mesin, konsep aliran, dan level pengerjaan — estimasi biaya & durasi real-time.">
+<meta name="keywords" content="simulasi biaya custom motor, kalkulator custom build, bengkel custom Bekasi, AKA Garage">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="images/favicon-180.png">
+</head>
+<body>
+
+<div class="topbar"><span>AKA GARAGE CUSTOM — Jl. Raya Rawa Bugel, Bekasi Utara</span><span>WA 0878-8884-5552</span></div>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a href="index.html" class="logo"><img src="images/aka-logo-128.png" alt="AKA Garage Custom" class="brand-logo" width="40" height="40"><span>AKA <em>GARAGE</em></span></a>
+    <nav class="nav__links">
+      <a href="index.html">Home</a>
+      <a href="garage.html">Garage</a>
+      <a href="parts.html">Parts</a>
+      <a href="build.html">Custom Build</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--solid btn--sm" href="https://wa.me/6287888845552?text=Halo%20AKA%20Garage%2C%20saya%20mau%20konsultasi%20custom%20build." target="_blank" rel="noopener">KONSULTASI WA</a>
+      <button class="burger" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="section" style="border-top:none;padding-top:clamp(36px,5vw,64px)">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div>
+        <div class="eyebrow"><b>03</b> // CUSTOM BUILD</div>
+        <h1 style="font-size:clamp(38px,6vw,84px);margin-top:10px">SIMULASI<br>BIAYA CUSTOM</h1>
+      </div>
+      <p class="lead" style="max-width:36ch">Pilih opsi di bawah — estimasi biaya dan durasi dihitung real-time. Kirim spesifikasi ke WhatsApp admin.</p>
+    </div>
+
+    <div class="calc">
+      <div class="calc__form" id="calcForm">
+        <div class="calc__step">
+          <div class="q"><b>01</b> Status motor bahan</div>
+          <div class="opts">
+            <button type="button" class="opt" data-key="bahan" data-val="Sudah Punya Bahan"><strong>Sudah Punya Bahan</strong><small>Motor dari Anda</small></button>
+            <button type="button" class="opt" data-key="bahan" data-val="Dicarikan Bengkel"><strong>Dicarikan Bengkel</strong><small>Kami carikan unit</small></button>
+          </div>
+        </div>
+        <div class="calc__step">
+          <div class="q"><b>02</b> Kapasitas mesin</div>
+          <div class="opts">
+            <button type="button" class="opt" data-key="cc" data-val="150cc-175cc"><strong>150cc–175cc</strong><small>Byson · W175 · dll</small></button>
+            <button type="button" class="opt" data-key="cc" data-val="200cc-250cc"><strong>200cc–250cc</strong><small>Scorpio · Ninja 250</small></button>
+            <button type="button" class="opt" data-key="cc" data-val=">250cc"><strong>&gt;250cc</strong><small>Big bike</small></button>
+          </div>
+        </div>
+        <div class="calc__step">
+          <div class="q"><b>03</b> Konsep aliran</div>
+          <div class="opts">
+            <button type="button" class="opt" data-key="konsep" data-val="Bobber"><strong>Bobber</strong><small>Minimalis · low</small></button>
+            <button type="button" class="opt" data-key="konsep" data-val="Scrambler"><strong>Scrambler</strong><small>Off-road klasik</small></button>
+            <button type="button" class="opt" data-key="konsep" data-val="Cafe Racer"><strong>Cafe Racer</strong><small>Klasik cepat</small></button>
+            <button type="button" class="opt" data-key="konsep" data-val="Japstyle"><strong>Japstyle</strong><small>Street Jepang</small></button>
+            <button type="button" class="opt" data-key="konsep" data-val="Tracker"><strong>Tracker</strong><small>Flat track</small></button>
+          </div>
+        </div>
+        <div class="calc__step">
+          <div class="q"><b>04</b> Level pengerjaan</div>
+          <div class="opts">
+            <button type="button" class="opt" data-key="level" data-val="Daily Street Custom"><strong>Daily Street Custom</strong><small>Pakai harian</small></button>
+            <button type="button" class="opt" data-key="level" data-val="Full Show"><strong>Full Show</strong><small>Pameran</small></button>
+            <button type="button" class="opt" data-key="level" data-val="Kontes"><strong>Kontes</strong><small>Kompetisi</small></button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="calc__panel">
+        <div class="eyebrow"><b>RINGKASAN</b> // ESTIMASI</div>
+        <div class="calc__row"><span>Status bahan</span><span id="sumBahan">—</span></div>
+        <div class="calc__row"><span>Kapasitas</span><span id="sumCc">—</span></div>
+        <div class="calc__row"><span>Konsep</span><span id="sumKonsep">—</span></div>
+        <div class="calc__row"><span>Level</span><span id="sumLevel">—</span></div>
+        <div class="calc__row"><span>Durasi</span><span id="sumDays">—</span></div>
+        <div class="calc__total"><small>PERKIRAAN BIAYA</small><span id="sumCost">Pilih semua opsi</span></div>
+        <a class="btn btn--block" id="calcWa" href="#" target="_blank" rel="noopener">KIRIM SPESIFIKASI KE WHATSAPP</a>
+        <p style="font-size:11px;color:var(--muted)">Estimasi bersifat perkiraan awal. Harga final ditentukan setelah survei motor.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a href="index.html" class="logo logo--footer" style="margin-bottom:14px"><img src="images/aka-logo-128.png" alt="AKA Garage Custom" class="brand-logo" width="56" height="56"><span>AKA <em>GARAGE</em></span></a>
+        <p style="font-size:13px;max-width:34ch">Bengkel modifikasi motor custom di Bekasi Utara. Build · Restoration · Painting · Part.</p>
+      </div>
+      <div>
+        <h4>Workshop</h4>
+        <p style="font-size:13px">Jl. Raya Rawa Bugel, Marga Mulya,<br>Bekasi Utara, Jawa Barat</p>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <a href="https://wa.me/6287888845552" target="_blank" rel="noopener">WA Custom &amp; Ready Stock<br>0878-8884-5552</a>
+      </div>
+      <div>
+        <h4>Ikuti</h4>
+        <a href="https://www.instagram.com/akagarage.id/" target="_blank" rel="noopener">Instagram @akagarage.id</a>
+        <a href="https://www.youtube.com/@AhmadKhoirulAdip97" target="_blank" rel="noopener">YouTube @AKADIP</a>
+        <a href="https://www.tokopedia.com/aka-garage" target="_blank" rel="noopener">Tokopedia AKA Garage</a>
+      </div>
+    </div>
+    <div class="footer__bottom"><span>© 2026 AKA GARAGE CUSTOM — BEKASI UTARA</span><span>BUILT DI BEKASI</span></div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
